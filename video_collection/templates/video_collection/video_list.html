@@ -1,0 +1,45 @@
+{% extends 'video_collection/base.html' %}
+
+{% block content %}
+
+<h2>Video List</h2>
+
+<h3>Search Videos</h3>
+
+<!-- Search form: sends search_term via GET -->
+<form method="GET" action="{% url 'video_list' %}">
+    {{ search_form }}
+    <button type="submit">Search</button>
+</form>
+
+<!-- Button to reset search and show all videos -->
+<a href="{% url 'video_list' %}">
+    <button>Clear Search</button>
+</a>
+
+<!-- Display the number of videos with correct pluralization -->
+{% with videos_count=videos|length %}
+    <h3>{{ videos_count }} video{{ videos_count|pluralize }}</h3>
+{% endwith %}
+
+<!-- Loop through all videos passed from the view -->
+{% for video in videos %}
+
+    <div>
+        <h3>
+            <a href="{% url 'video_detail' video.id %}">
+        {{ video.name }}
+            </a></h3>
+        <p>{{ video.notes }}</p>
+        <iframe width="420" height="315" src="https://youtube.com/embed/{{ video.video_id }}"></iframe>
+         <!-- Link to original YouTube URL -->
+        <a href="{{ video.url }}">{{ video.url }}</a>
+    </div>
+
+{% empty %}
+<!-- Message displayed when no videos exist -->
+    <p>No videos</p>
+
+{% endfor %}
+
+{% endblock %}
